@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"PlayMate - find teammates, join games, book courts","engines":{"node":">=18"},"license":"MIT","main":"app.js","name":"playmate","scripts":{"start":"node app.js","test":"node test.js"},"version":"1.0.0"}

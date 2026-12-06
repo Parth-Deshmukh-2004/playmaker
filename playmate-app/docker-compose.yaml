@@ -1,0 +1,8 @@
+services:
+  playmate:
+    build: .
+    image: playmate:latest
+    container_name: playmate
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

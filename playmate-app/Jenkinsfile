@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+    environment {
+        // ===== CHANGE THESE =====
+        AWS_ACCOUNT_ID = 'YOUR_AWS_ACCOUNT_ID'
+        AWS_REGION     = 'ap-south-1'
+        ECR_REPO       = 'playmate'
+        ECS_CLUSTER    = 'playmate-cluster'
+        ECS_SERVICE    = 'playmate-service'
+        // ========================
+        IMAGE = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}"
+    }
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Test') {
+            steps { sh 'npm install && npm test' }
+        }
+        stage('Build & Push to ECR') {
+            steps {
+                sh '''
+                    aws ecr get-login-password --region $AWS_REGION | \
+                      docker login --username AWS --password-stdin $IMAGE
+                    docker build -t $IMAGE:$BUILD_NUMBER -t $IMAGE:latest .
+                    docker push $IMAGE:$BUILD_NUMBER
+                    docker push $IMAGE:latest
+                '''
+            }
+        }
+        stage('Deploy to ECS') {
+            steps {
+                sh 'aws ecs update-service --cluster $ECS_CLUSTER --service $ECS_SERVICE --force-new-deployment --region $AWS_REGION'
+            }
+        }
+    }
+}

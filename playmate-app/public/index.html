@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayMate — Find your team. Book the court. Play.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">PLAY<span>MATE</span></div>
+  <nav>
+    <a href="#games">Games</a><a href="#courts">Courts</a><a href="#create">Create Game</a><a href="#my">My Bookings</a>
+  </nav>
+  <div class="who"><label>Your name <input id="myName" placeholder="e.g. Parth"></label></div>
+</header>
+
+<section class="hero">
+  <h1>No team? No problem.</h1>
+  <p>Random players, real games. Join a football, cricket or badminton game near you — or host one and let players come to you.</p>
+  <div class="flow">
+    <div class="step">1<br><b>Pick a sport</b></div><div class="arrow">→</div>
+    <div class="step">2<br><b>Join a game</b></div><div class="arrow">→</div>
+    <div class="step">3<br><b>Court booked</b></div><div class="arrow">→</div>
+    <div class="step">4<br><b>Play!</b></div>
+  </div>
+</section>
+
+<main>
+  <section id="games">
+    <h2>Open Games</h2>
+    <div class="filters" id="cityFilters"></div>
+    <div class="filters">
+      <button data-sport="" class="chip active">All</button>
+      <button data-sport="football" class="chip">⚽ Football</button>
+      <button data-sport="cricket" class="chip">🏏 Cricket</button>
+      <button data-sport="badminton" class="chip">🏸 Badminton</button>
+    </div>
+    <div id="gameGrid" class="grid"></div>
+  </section>
+
+  <section id="courts">
+    <h2>Top Turfs & Sports Facilities</h2><p class="muted">Sample/demo prices — verify with the venue.</p>
+    <div id="courtGrid" class="grid"></div>
+  </section>
+
+  <section id="create">
+    <h2>Create a Game</h2>
+    <form id="createForm" class="card form">
+      <input name="title" placeholder="Game title" required>
+      <select name="sport"><option>football</option><option>cricket</option><option>badminton</option></select>
+      <select name="courtId" id="courtSelect"></select>
+      <input name="date" type="date" required>
+      <input name="time" type="time" required>
+      <input name="maxPlayers" type="number" min="2" max="30" value="10" title="Max players">
+      <input name="pricePerPlayer" type="number" min="0" value="100" title="₹ per player">
+      <select name="level"><option>All levels</option><option>Beginner friendly</option><option>Intermediate</option><option>Advanced</option></select>
+      <button class="btn">Host Game</button>
+    </form>
+  </section>
+
+  <section id="my">
+    <h2>My Bookings</h2>
+    <div id="myBookings" class="grid"><p class="muted">Enter your name above, book a court, and it shows here.</p></div>
+  </section>
+</main>
+<footer>PlayMate — built for players without a team. Sample/demo facility prices. Demo data is in-memory and resets on restart.</footer>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
